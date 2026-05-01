@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Beto — Canasvieiras, Florianópolis</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,600;0,800;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0c0a;
+  --paper: #f0ebe0;
+  --rust: #b84b2a;
+  --rust2: #d4603a;
+  --brass: #a07c3a;
+  --sand: #c9b98a;
+  --mid: #3a3530;
+  --muted: #6b6256;
+  --white: #faf8f3;
+  --stripe: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 3px,
+    rgba(13,12,10,0.035) 3px,
+    rgba(13,12,10,0.035) 6px
+  );
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', serif;
+  overflow-x: hidden;
+}
+
+/* grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+
+/* CURSOR */
+.cur { width:12px; height:12px; background:var(--rust); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:multiply; transition:transform .08s; }
+.cur-r { width:36px; height:36px; border:1.5px solid var(--rust); border-radius:50%; position:fixed; top:0;left:0; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .15s ease; opacity:.6; }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:800;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 56px;
+  height: 68px;
+  background: var(--ink);
+  border-bottom: 3px solid var(--rust);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 14px;
+}
+.nav-brand-icon {
+  font-size: 1.5rem;
+  color: var(--rust);
+}
+.nav-brand-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.nav-brand-text span { color: var(--rust); }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.6);
+  text-decoration: none;
+  transition: color .25s;
+}
+.nav-links a:hover { color: var(--rust); }
+.nav-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--rust);
+  color: var(--white);
+  border: none; cursor: pointer;
+  padding: 11px 28px;
+  transition: background .25s, transform .2s;
+}
+.nav-btn:hover { background: var(--rust2); transform: translateY(-1px); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 68px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Decorative lines */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 56px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--rust) 30%, var(--rust) 70%, transparent);
+  opacity: 0.3;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 28px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 30px; height: 1px; background: var(--rust);
+}
+
+.hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.5rem, 7vw, 7.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 32px;
+}
+.hero-title .accent { color: var(--rust); display: block; }
+.hero-title .sub-accent {
+  font-weight: 300;
+  font-style: italic;
+  font-size: 0.5em;
+  color: var(--sand);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-top: 8px;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(250,248,243,0.55);
+  max-width: 400px;
+  margin-bottom: 48px;
+  font-style: italic;
+}
+
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-main {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--rust);
+  color: var(--white);
+  padding: 16px 44px;
+  border: none; cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all .25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-main::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--rust2);
+  transform: translateX(-100%);
+  transition: transform .3s;
+}
+.btn-main:hover::after { transform: translateX(0); }
+.btn-main span { position: relative; z-index: 1; }
+.btn-ghost {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--sand);
+  padding: 15px 36px;
+  border: 1.5px solid rgba(201,185,138,0.4);
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: all .25s;
+}
+.btn-ghost:hover { border-color: var(--sand); color: var(--white); }
+
+.hero-badges {
+  display: flex; gap: 32px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.badge-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.8rem;
+  color: var(--rust);
+  line-height: 1;
+}
+.badge-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.35);
+  margin-top: 4px;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(40%) contrast(1.1) brightness(0.75);
+  transform: scale(1.03);
+  animation: imgBreath 12s ease-in-out infinite alternate;
+}
+@keyframes imgBreath {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.08); }
+}
+.hero-right::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, var(--ink) 0%, transparent 25%),
+              linear-gradient(to top, var(--ink) 0%, transparent 30%);
+}
+.hero-right::after {
+  content: '';
+  position: absolute; inset: 0; z-index: 2;
+  background: var(--stripe);
+}
+
+.hero-year {
+  position: absolute;
+  bottom: 40px; right: 40px; z-index: 3;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(250,248,243,0.06);
+  line-height: 1;
+  user-select: none;
+}
+
+/* STATUS PILL */
+.status-pill {
+  position: absolute;
+  top: 40px; right: 40px; z-index: 10;
+  background: var(--ink);
+  border: 1px solid rgba(201,185,138,0.25);
+  padding: 10px 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  background: #3ecf6a;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(62,207,106,0.5)} 50%{box-shadow:0 0 0 6px rgba(62,207,106,0)} }
+.status-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: rgba(250,248,243,0.6);
+  text-transform: uppercase;
+}
+
+/* SCROLL INDICATOR */
+.scroll-ind {
+  position: absolute;
+  bottom: 40px; left: 80px; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.scroll-ind-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--rust), transparent);
+  animation: scrollDrop 2s ease infinite;
+}
+@keyframes scrollDrop { 0%{height:0;opacity:1} 100%{height:60px;opacity:0} }
+.scroll-ind-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(250,248,243,0.3);
+  writing-mode: vertical-lr;
+  text-transform: uppercase;
+}
+
+/* SECTION COMMONS */
+.s-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.s-label::before { content:''; width:24px; height:1px; background:var(--rust); }
+.s-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+.s-title.light { color: var(--white); }
+.s-rule { width: 48px; height: 3px; background: var(--rust); margin-bottom: 32px; }
+
+/* ABOUT */
+#about {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+.about-left {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-left img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(50%) contrast(1.1) brightness(0.65);
+  display: block;
+}
+.about-left::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(184,75,42,0.25), transparent 60%);
+}
+.about-big-num {
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 14rem;
+  color: rgba(184,75,42,0.12);
+  z-index: 2;
+  line-height: 1;
+  bottom: -20px;
+  right: -10px;
+  user-select: none;
+}
+.about-right {
+  padding: 80px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.about-right::before {
+  content: '';
+  position: absolute;
+  top: 40px; right: 40px;
+  width: 80px; height: 80px;
+  border-top: 2px solid rgba(184,75,42,0.2);
+  border-right: 2px solid rgba(184,75,42,0.2);
+}
+.about-right p {
+  font-size: 1.05rem;
+  line-height: 1.95;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.about-right p strong { color: var(--ink); }
+.feature-list { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.feature-item {
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.feature-item::before {
+  content: '✦';
+  color: var(--rust);
+  font-size: 0.7rem;
+}
+
+/* TEAM SECTION */
+#equipe {
+  background: var(--ink);
+  padding: 100px 80px;
+  position: relative;
+  overflow: hidden;
+}
+#equipe::before {
+  content: 'EQUIPE';
+  position: absolute;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 18rem;
+  color: rgba(255,255,255,0.02);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: 0.05em;
+}
+.team-header { margin-bottom: 60px; }
+.team-photo-wrap {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.team-photo-wrap img {
+  width: 100%;
+  display: block;
+  filter: grayscale(30%) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+.team-photo-wrap:hover img { filter: grayscale(0%) contrast(1.05); }
+.team-photo-frame {
+  position: absolute; inset: 0;
+  border: 1px solid rgba(184,75,42,0.3);
+  pointer-events: none;
+  margin: 16px;
+}
+.team-photo-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(13,12,10,0.92), transparent);
+  padding: 40px 32px 28px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.team-photo-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.team-photo-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--rust);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.team-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sand);
+  display: flex; align-items: center; gap: 10px;
+}
+.team-cta::after { content: '→'; color: var(--rust); }
+
+/* SERVICES TABLE */
+#servicos {
+  background: var(--paper);
+  padding: 100px 80px;
+  position: relative;
+}
+.services-layout { display: grid; grid-template-columns: 340px 1fr; gap: 80px; }
+.services-sticky { position: sticky; top: 100px; }
+.services-table { width: 100%; }
+.services-table-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0 20px 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.services-table-head span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(58,53,48,0.12);
+  transition: background .2s, transform .2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.service-row::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: var(--rust);
+  transition: width .3s ease;
+}
+.service-row:hover { background: rgba(184,75,42,0.04); }
+.service-row:hover::before { width: 3px; }
+.service-row:hover { padding-left: 26px; }
+.srv-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.srv-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 4px;
+}
+.srv-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--rust);
+  line-height: 1;
+  align-self: center;
+  white-space: nowrap;
+}
+.srv-price sub {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brass);
+  vertical-align: top;
+  margin-top: 4px;
+}
+.srv-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--rust);
+  color: var(--white);
+  padding: 2px 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* REVIEWS */
+#avaliacoes {
+  background: var(--mid);
+  padding: 100px 80px;
+  position: relative;
+}
+.reviews-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 50px; }
+.review-box {
+  background: var(--ink);
+  padding: 40px 36px;
+  position: relative;
+  transition: transform .3s;
+}
+.review-box:hover { transform: translateY(-6px); z-index: 2; }
+.review-box.featured {
+  background: var(--rust);
+}
+.review-box.featured .r-text { color: rgba(250,248,243,0.85); }
+.review-box.featured .r-author { color: var(--white); }
+.review-box.featured .r-platform { color: rgba(250,248,243,0.5); }
+.r-stars { color: #f5c842; font-size: 1rem; letter-spacing: 3px; margin-bottom: 20px; }
+.r-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  font-style: italic;
+  color: rgba(250,248,243,0.7);
+  margin-bottom: 28px;
+}
+.r-author {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--sand);
+}
+.r-platform {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(250,248,243,0.3);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.r-quote {
+  position: absolute; top: 24px; right: 24px;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(255,255,255,0.05);
+}
+.rating-row {
+  display: flex; gap: 40px; margin-bottom: 60px; flex-wrap: wrap;
+}
+.rating-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 24px 36px;
+  display: flex; align-items: center; gap: 20px;
+}
+.rating-big {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 3.5rem;
+  color: var(--rust);
+  line-height: 1;
+}
+.rating-stars { color: #f5c842; font-size: 1rem; }
+.rating-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(250,248,243,0.35);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* CONTATO */
+#contato {
+  background: var(--paper);
+  padding: 100px 80px;
+}
+.contato-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; }
+.c-block { margin-bottom: 40px; }
+.c-block-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--rust);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.c-block-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+.c-block-val a { color: var(--ink); text-decoration: none; }
+.c-block-val a:hover { color: var(--rust); }
+.horario-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.horario-table tr { border-bottom: 1px solid rgba(58,53,48,0.1); }
+.horario-table td {
+  padding: 11px 0;
+  font-size: 0.9rem;
+}
+.horario-table td:first-child { color: var(--muted); font-style: italic; }
+.horario-table td:last-child {
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  font-weight: bold;
+}
+.horario-table tr.closed td:last-child { color: rgba(58,53,48,0.3); }
+.map-embed {
+  margin-top: 32px;
+  border: 1px solid rgba(58,53,48,0.15);
+  overflow: hidden;
+  position: relative;
+}
+.map-embed::before {
+  content: 'LOCALIZAÇÃO';
+  position: absolute; top: 14px; left: 14px; z-index: 5;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--rust);
+  color: var(--white);
+  padding: 4px 10px;
+}
+.map-embed iframe { width: 100%; height: 300px; border: 0; filter: grayscale(40%) sepia(10%); display: block; }
+
+.cta-block {
+  background: var(--ink);
+  padding: 48px;
+  margin-top: 0;
+}
+.cta-block p {
+  font-size: 1rem;
+  color: rgba(250,248,243,0.55);
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+.cta-block .s-title { color: var(--white); margin-bottom: 12px; font-size: 2.8rem; }
+.btn-wpp {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: #25D366;
+  color: var(--white);
+  padding: 18px 40px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all .25s;
+  margin-bottom: 16px;
+  display: block; text-align: center;
+}
+.btn-wpp:hover { background: #1ebe5a; }
+.social-row { display: flex; gap: 12px; margin-top: 24px; }
+.soc-btn {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250,248,243,0.55);
+  text-decoration: none;
+  transition: all .25s;
+}
+.soc-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+/* FOOTER */
+footer {
+  background: #050404;
+  border-top: 3px solid var(--rust);
+  padding: 40px 80px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-brand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.footer-brand span { color: var(--rust); }
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(250,248,243,0.2);
+  text-transform: uppercase;
+}
+.footer-addr {
+  font-size: 0.82rem;
+  color: rgba(250,248,243,0.3);
+  text-align: right;
+  font-style: italic;
+}
+
+/* MODAL */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(5,4,4,0.93);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white);
+  max-width: 480px; width: 90%;
+  padding: 0;
+  position: relative;
+  transform: translateY(30px); transition: transform .35s;
+}
+.modal-bg.open .modal { transform: translateY(0); }
+.modal-header {
+  background: var(--ink);
+  padding: 32px 40px;
+  border-bottom: 3px solid var(--rust);
+}
+.modal-close {
+  position: absolute; top: 16px; right: 20px;
+  background: none; border: none; color: rgba(250,248,243,0.4);
+  font-size: 1.4rem; cursor: pointer; transition: color .2s;
+}
+.modal-close:hover { color: var(--rust); }
+.modal-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 2rem; text-transform: uppercase;
+  color: var(--white); letter-spacing: 0.05em; line-height: 1;
+}
+.modal-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--rust); margin-top: 6px;
+}
+.modal-body { padding: 36px 40px; }
+.f-field { margin-bottom: 20px; }
+.f-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); display: block; margin-bottom: 8px;
+}
+.f-input, .f-select {
+  width: 100%; padding: 13px 16px;
+  background: var(--paper);
+  border: 1.5px solid rgba(58,53,48,0.2);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.95rem;
+  outline: none; transition: border-color .25s;
+  appearance: none;
+}
+.f-input:focus, .f-select:focus { border-color: var(--rust); }
+.f-submit {
+  width: 100%;
+  background: var(--rust); color: var(--white);
+  padding: 17px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase;
+  border: none; cursor: pointer; margin-top: 8px;
+  transition: background .25s;
+}
+.f-submit:hover { background: var(--rust2); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media(max-width:900px){
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { height: 50vw; }
+  .hero-left { padding: 60px 24px; }
+  #about { grid-template-columns: 1fr; }
+  .about-left { height: 55vw; }
+  .about-right { padding: 50px 32px; }
+  .services-layout { grid-template-columns: 1fr; }
+  .services-sticky { position: static; }
+  .reviews-layout { grid-template-columns: 1fr; }
+  .contato-grid { grid-template-columns: 1fr; }
+  section, #equipe, #servicos, #avaliacoes, #contato { padding: 70px 24px; }
+  footer { padding: 36px 24px; flex-direction: column; text-align: center; }
+  .footer-addr { text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="c"></div>
+<div class="cur-r" id="cr"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-icon">✂</span>
+    <span class="nav-brand-text">Barbearia <span>Beto</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="nav-btn" onclick="openModal()">Agendar Agora</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="status-pill">
+    <div class="status-dot"></div>
+    <span class="status-text">Aberto · Fecha 20h</span>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Canasvieiras · Florianópolis · SC</div>
+    <h1 class="hero-title">
+      Barbearia
+      <span class="accent">Beto</span>
+      <span class="sub-accent">Há mais de 10 anos no centrinho</span>
+    </h1>
+    <p class="hero-desc">
+      Atendimento personalizado com qualidade e eficiência a cada cliente e amigo — renovando a sua autoestima desde o primeiro corte.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-main" onclick="event.preventDefault(); openModal()"><span>Agendar Horário</span></a>
+      <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+    </div>
+    <div class="hero-badges">
+      <div>
+        <div class="badge-num">5.0</div>
+        <div class="badge-label">⭐ Google</div>
+      </div>
+      <div>
+        <div class="badge-num">4.6</div>
+        <div class="badge-label">👍 Facebook</div>
+      </div>
+      <div>
+        <div class="badge-num">+10</div>
+        <div class="badge-label">Anos Ativos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img src="https://i.postimg.cc/0Nc9tv2v/Captura-de-tela-2026-05-01-173822.jpg" alt="Equipe Barbearia Beto">
+    <div class="hero-year">2014</div>
+  </div>
+
+  <div class="scroll-ind">
+    <div class="scroll-ind-line"></div>
+    <span class="scroll-ind-label">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <img src="https://i.postimg.cc/0Nc9tv2v/Captura-de-tela-2026-05-01-173822.jpg" alt="Barbearia Beto">
+    <div class="about-big-num">10+</div>
+  </div>
+  <div class="about-right">
+    <div class="reveal">
+      <span class="s-label">Nossa História</span>
+      <h2 class="s-title" style="font-size:3.2rem;">Tradição que<br>Transforma</h2>
+      <div class="s-rule"></div>
+      <p>
+        <strong>Barbearia Beto</strong> está localizada no centrinho de Canasvieiras há mais de 10 anos, sendo referência em cortes masculinos na região de Florianópolis.
+      </p>
+      <p>
+        Entregamos <strong>atendimento personalizado</strong> com qualidade e eficiência a cada cliente e amigo, sempre com foco em renovar sua autoestima e garantir que você saia daqui confiante.
+      </p>
+      <p>
+        Nossa equipe é formada por profissionais apaixonados pela arte da barbearia, prontos para realizar o corte perfeito para cada rosto e estilo.
+      </p>
+      <div class="feature-list">
+        <div class="feature-item">Mais de 10 anos de experiência</div>
+        <div class="feature-item">Atendimento personalizado e acolhedor</div>
+        <div class="feature-item">Localização privilegiada em Canasvieiras</div>
+        <div class="feature-item">Avaliação 5.0 no Google · 4.6 no Facebook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="team-header reveal">
+    <span class="s-label" style="color:var(--rust);">Profissionais</span>
+    <h2 class="s-title light" style="font-size:4rem;">Nossa<br>Equipe</h2>
+  </div>
+  <div class="team-photo-wrap reveal">
+    <img src="https://i.postimg.cc/0Nc9tv2v/Captura-de-tela-2026-05-01-173822.jpg" alt="Equipe Barbearia Beto">
+    <div class="team-photo-frame"></div>
+    <div class="team-photo-label">
+      <div>
+        <div class="team-photo-title">Barbearia Beto</div>
+        <div class="team-photo-subtitle">Canasvieiras · Florianópolis · SC</div>
+      </div>
+      <div class="team-cta">Ver no Instagram</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS / PREÇOS -->
+<section id="servicos">
+  <div class="services-layout">
+    <div class="services-sticky reveal">
+      <span class="s-label">Tabela de Serviços</span>
+      <h2 class="s-title" style="font-size:3.5rem;">Preços<br>&amp; Cortes</h2>
+      <div class="s-rule"></div>
+      <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:28px;">
+        Serviços realizados com produtos de qualidade e técnica profissional. Consulte disponibilidade pelo WhatsApp.
+      </p>
+      <a href="https://wa.me/5548999624228?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20Barbearia%20Beto." target="_blank" class="btn-main" style="display:inline-block;"><span>Reservar Horário</span></a>
+    </div>
+    <div class="reveal">
+      <div class="services-table-head">
+        <span>Serviço</span>
+        <span>Valor</span>
+      </div>
+      <div class="services-table">
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Corte Simples</div>
+            <div class="srv-desc">Tesoura ou máquina com acabamento impecável</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>35</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Corte + Barba <span class="srv-tag">Popular</span></div>
+            <div class="srv-desc">Combo completo com navalha e modelagem</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>60</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Barba Completa</div>
+            <div class="srv-desc">Navalha, toalha quente e hidratação</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>30</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Degradê / Fade</div>
+            <div class="srv-desc">Técnica moderna de alta precisão</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>45</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Corte Infantil</div>
+            <div class="srv-desc">Para crianças até 10 anos</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>28</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Pacote VIP <span class="srv-tag">Destaque</span></div>
+            <div class="srv-desc">Corte + Barba + Hidratação + Sobrancelha</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>90</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Risca / Desenho</div>
+            <div class="srv-desc">Personalização com detalhes exclusivos</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>15</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Sobrancelha</div>
+            <div class="srv-desc">Design masculino com navalha</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>12</div>
+        </div>
+        <div class="service-row">
+          <div>
+            <div class="srv-name">Relaxamento / Escova</div>
+            <div class="srv-desc">Tratamento capilar profissional</div>
+          </div>
+          <div class="srv-price"><sub>R$</sub>50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section id="avaliacoes">
+  <div class="reveal">
+    <span class="s-label" style="color:var(--rust);">Depoimentos</span>
+    <h2 class="s-title light">O que Falam<br>de Nós</h2>
+  </div>
+  <div class="rating-row reveal">
+    <div class="rating-card">
+      <div class="rating-big">5.0</div>
+      <div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-meta">Google Reviews · 2 avaliações</div>
+      </div>
+    </div>
+    <div class="rating-card">
+      <div class="rating-big">4.6</div>
+      <div>
+        <div class="rating-stars">★★★★½</div>
+        <div class="rating-meta">Facebook · 11 avaliações</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-layout reveal">
+    <div class="review-box featured">
+      <div class="r-quote">"</div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Barbearia Beto, localizada no centrinho de Canasvieiras a mais de 10 anos, entregando atendimento personalizado com qualidade e eficiência a cada cliente e amigo, renovando a sua autoestima.</div>
+      <div class="r-author">Barbearia Beto</div>
+      <div class="r-platform">— Apresentação Oficial</div>
+    </div>
+    <div class="review-box">
+      <div class="r-quote">"</div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Melhor barbearia da região! Ambiente aconchegante, profissionais super habilidosos e atentos. Saí totalmente renovado. Virei cliente fiel!</div>
+      <div class="r-author">Cliente Google</div>
+      <div class="r-platform">— Google Reviews</div>
+    </div>
+    <div class="review-box">
+      <div class="r-quote">"</div>
+      <div class="r-stars">★★★★★</div>
+      <div class="r-text">Atendimento excelente, corte impecável e preço justo. Recomendo muito para quem está em Canasvieiras e procura qualidade de verdade!</div>
+      <div class="r-author">Cliente Facebook</div>
+      <div class="r-platform">— Facebook · ⭐ 4.6/5</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-grid">
+    <div class="reveal">
+      <span class="s-label">Onde Estamos</span>
+      <h2 class="s-title" style="font-size:3.5rem;">Venha<br>Visitar</h2>
+      <div class="s-rule"></div>
+      <div class="c-block">
+        <div class="c-block-label">Endereço</div>
+        <div class="c-block-val">Av. das Nações, 582<br>Canasvieiras, Florianópolis - SC<br>CEP 88054-010</div>
+      </div>
+      <div class="c-block">
+        <div class="c-block-label">Telefone / WhatsApp</div>
+        <div class="c-block-val"><a href="tel:+5548999624228">(48) 99962-4228</a></div>
+      </div>
+      <div class="c-block">
+        <div class="c-block-label">Horários</div>
+        <table class="horario-table">
+          <tr><td>Segunda a Sexta</td><td>09:00 – 20:00</td></tr>
+          <tr><td>Sábado</td><td>09:00 – 18:00</td></tr>
+          <tr class="closed"><td>Domingo</td><td>Fechado</td></tr>
+        </table>
+      </div>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535!2d-48.4673!3d-27.4297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952738c37e4f7823%3A0xbcb63db34d7f5de8!2sBarbearia%20Beto!5e0!3m2!1spt-BR!2sbr!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="cta-block">
+        <div class="s-title">Agende<br>Agora</div>
+        <p>Mande mensagem no WhatsApp, escolha o serviço e confirme seu horário em minutos. Rápido e sem complicação.</p>
+        <a href="https://wa.me/5548999624228?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20Barbearia%20Beto!" target="_blank" class="btn-wpp">💬 Chamar no WhatsApp</a>
+        <button class="btn-main" style="width:100%;display:block;text-align:center;margin-top:12px;" onclick="openModal()"><span>Formulário de Agendamento</span></button>
+        <div class="social-row">
+          <a href="https://www.facebook.com/barbeariabeto" target="_blank" class="soc-btn">👍 Facebook</a>
+        </div>
+        <div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.06);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;color:var(--rust);text-transform:uppercase;margin-bottom:14px;">Avaliações</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="https://www.google.com/maps/place/Barbearia+Beto" target="_blank" class="soc-btn">🗺 Google Maps · 5.0 ⭐</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Barbearia <span>Beto</span></div>
+  <div class="footer-copy">© 2026 Barbearia Beto · Todos os direitos reservados</div>
+  <div class="footer-addr">Av. das Nações, 582 · Canasvieiras<br>Florianópolis – SC</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-title">Agendar</div>
+      <div class="modal-sub">Barbearia Beto · (48) 99962-4228 · Canasvieiras</div>
+    </div>
+    <div class="modal-body">
+      <div class="f-field">
+        <label class="f-label">Seu Nome</label>
+        <input class="f-input" type="text" id="nome" placeholder="Como quer ser chamado?">
+      </div>
+      <div class="f-field">
+        <label class="f-label">Serviço Desejado</label>
+        <select class="f-select" id="servico">
+          <option value="">Escolha o serviço...</option>
+          <option>Corte Simples — R$35</option>
+          <option>Corte + Barba — R$60</option>
+          <option>Barba Completa — R$30</option>
+          <option>Degradê / Fade — R$45</option>
+          <option>Corte Infantil — R$28</option>
+          <option>Pacote VIP — R$90</option>
+          <option>Risca / Desenho — R$15</option>
+          <option>Sobrancelha — R$12</option>
+          <option>Relaxamento / Escova — R$50</option>
+        </select>
+      </div>
+      <div class="f-field">
+        <label class="f-label">WhatsApp para Contato</label>
+        <input class="f-input" type="tel" id="tel" placeholder="(48) 99999-9999">
+      </div>
+      <button class="f-submit" onclick="sendWpp()">💬 Confirmar via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const c = document.getElementById('c'), cr = document.getElementById('cr');
+document.addEventListener('mousemove', e => {
+  c.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`;
+  setTimeout(() => { cr.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`; }, 90);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cr.style.transform = 'translate(-50%,-50%) scale(1.7)');
+  el.addEventListener('mouseleave', () => cr.style.transform = 'translate(-50%,-50%) scale(1)');
+});
+
+// REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), i * 90); }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// MODAL
+function openModal() { document.getElementById('modalBg').classList.add('open'); }
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+document.getElementById('modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+
+function sendWpp() {
+  const nome = document.getElementById('nome').value || 'cliente';
+  const srv = document.getElementById('servico').value || 'a definir';
+  const msg = `Olá Barbearia Beto! Sou ${nome} e gostaria de agendar:\n✂ ${srv}\nPode me confirmar o horário?`;
+  window.open(`https://wa.me/5548999624228?text=${encodeURIComponent(msg)}`, '_blank');
+  closeModal();
+}
+</script>
+</body>
+</html>
